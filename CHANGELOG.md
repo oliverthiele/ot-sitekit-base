@@ -14,6 +14,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Tell screen readers that a PDF link in the Uploads content element opens
   in a new window: the hidden text of the link now ends with "opens in a new
   window", taken from the new label `contentElements.uploads.opensInNewWindow`
+- Keep the URL of every breadcrumb entry in the JSON-LD `BreadcrumbList` but
+  the last: since 1.0.1, a shortcut page in the middle of the rootline lost
+  its `item` when it pointed to the current page, as the menu marks it as
+  current too, and Google rejected the list. Only the last entry goes
+  without a URL now, and only when it is the current page (#12)
 
 ## [1.0.1] — 2026-10-09
 

@@ -9,6 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Tell screen readers that a PDF link in the Uploads content element opens
+  in a new window: the hidden text of the link now ends with "opens in a new
+  window", taken from the new label `contentElements.uploads.opensInNewWindow`
+
 ## [1.0.1] — 2026-10-09
 
 ### Fixed

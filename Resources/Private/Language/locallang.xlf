@@ -167,5 +167,10 @@
         <source>File Size:</source>
       </segment>
     </unit>
+    <unit id="contentElements.uploads.opensInNewWindow">
+      <segment>
+        <source>opens in a new window</source>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -35,6 +35,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   header is rendered. A hidden header now names the `<nav>` by `aria-label`
   with its text, and a menu without header by the new label
   `contentElements.menuSubpages.navigationLabel` ("Subpages") (#11)
+- Make the ids of the card variant of the subpages menu unique per content
+  element: two menus on one page that list the same subpage rendered
+  `card-headline-u<uid>` and `card-link-u<uid>` twice. The ids now carry the
+  content element, e.g. `card-headline-c<element>-u<page>`
 
 ## [1.0.1] — 2026-10-09
 

@@ -3,7 +3,7 @@
 
 <f:section name="Main">
     <f:if condition="{menu}">
-        <nav class="container g-0" aria-labelledby="header-u{data.uid}">
+        <nav class="container g-0"{navLabelAttribute -> f:format.raw()}>
             <ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-{settings.sitekit.layout.gutterSize} list-unstyled">
                 <f:for each="{menu}" as="page">
                     <li class="col">
@@ -35,7 +35,7 @@
         </f:if>
 
         <div class="card-body">
-            <p id="card-headline-u{page.data.uid}"
+            <p id="card-headline-c{data.uid}-u{page.data.uid}"
                class="h5 card-title"
                role="heading"
                aria-level="3">{page.title}</p>
@@ -50,13 +50,13 @@
                 </f:if>
 
                 <a href="{page.link}"
-                   aria-labelledby="card-headline-u{page.data.uid} card-link-u{page.data.uid}{f:if(condition: '{page.target}==_blank', then: ' card-link-hint-u{page.data.uid}')}"
+                   aria-labelledby="card-headline-c{data.uid}-u{page.data.uid} card-link-c{data.uid}-u{page.data.uid}{f:if(condition: '{page.target}==_blank', then: ' card-link-hint-c{data.uid}-u{page.data.uid}')}"
                    {link_target}
                    class="card-link stretched-link{f:if(condition: page.current, then: ' current')}{f:if(condition: '{page.target}==_blank', then: ' link-target-blank')} text-decoration-none"
                    {f:if(condition: page.current, then: ' aria-current="page"')}
-                   title="{page.title}"><span class="visually-hidden" id="card-link-u{page.data.uid}"> – {f:translate(key: 'toSubpage', extensionName: 'OtSitekitbase', default: 'to subpage')}</span>
+                   title="{page.title}"><span class="visually-hidden" id="card-link-c{data.uid}-u{page.data.uid}"> – {f:translate(key: 'toSubpage', extensionName: 'OtSitekitbase', default: 'to subpage')}</span>
                 <f:if condition="{page.target} == '_blank'">
-                    <span class="visually-hidden" id="card-link-hint-u{page.data.uid}"> – {f:translate(key: 'openInNewTab', extensionName: 'OtSitekitbase', default: 'open in new tab')}</span>
+                    <span class="visually-hidden" id="card-link-hint-c{data.uid}-u{page.data.uid}"> – {f:translate(key: 'openInNewTab', extensionName: 'OtSitekitbase', default: 'open in new tab')}</span>
                 </f:if>
                 <span aria-hidden="true">{f:translate(key: 'readMore', extensionName: 'OtSitekitbase', default: 'Read more')}
                     <f:if condition="{page.target} == '_blank'">

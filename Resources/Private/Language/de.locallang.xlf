@@ -200,5 +200,17 @@
         <target>Dateigröße:</target>
       </segment>
     </unit>
+    <unit id="contentElements.uploads.opensInNewWindow">
+      <segment>
+        <source>opens in a new window</source>
+        <target>öffnet in neuem Fenster</target>
+      </segment>
+    </unit>
+    <unit id="contentElements.menuSubpages.navigationLabel">
+      <segment>
+        <source>Subpages</source>
+        <target>Unterseiten</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -3,7 +3,7 @@
 
 <f:section name="Main">
     <f:if condition="{menu}">
-        <nav class="subpages" aria-labelledby="header-u{data.uid}">
+        <nav class="subpages"{navLabelAttribute -> f:format.raw()}>
             <ul>
                 <f:for each="{menu}" as="page">
                     <li>

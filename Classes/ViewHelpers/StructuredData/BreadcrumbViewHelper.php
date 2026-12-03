@@ -32,11 +32,15 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\AbstractViewHelper;
  * Renders the breadcrumb as a schema.org BreadcrumbList in JSON-LD, from the
  * items of a rootline menu (MenuProcessor with special = rootline).
  *
- * The item the menu marks as the current page is rendered without a URL:
- * Google takes the URL of the page itself then. On the detail view of a
- * plugin, the current page in the rootline is the detail page — its own URL,
- * without the record, would link a page that shows a list or an error. A page
- * the rootline menu leaves out, e.g. one inside a folder, keeps every URL.
+ * The last item is rendered without a URL when the menu marks it as the
+ * current page: Google takes the URL of the page itself then. On the detail
+ * view of a plugin, the current page in the rootline is the detail page — its
+ * own URL, without the record, would link a page that shows a list or an
+ * error. Every other item keeps its URL, as Google requires "item" on all but
+ * the last entry. The menu marks a shortcut page as current, too, when it
+ * points to the current page; in the middle of the list it keeps its URL.
+ * A page the rootline menu leaves out, e.g. one inside a folder, keeps every
+ * URL.
  *
  *     <sk:structuredData.breadcrumb value="{menuBreadcrumb}" addScriptTag="true"/>
  */
@@ -63,12 +67,15 @@ final class BreadcrumbViewHelper extends AbstractViewHelper
             return '';
         }
 
+        $items = array_values(array_filter($items, is_array(...)));
+        if ($items === []) {
+            return '';
+        }
+
         $baseUri = $this->getBaseUri();
+        $lastIndex = count($items) - 1;
         $itemListElement = [];
-        foreach ($items as $item) {
-            if (!is_array($item)) {
-                continue;
-            }
+        foreach ($items as $index => $item) {
             $title = $item['title'] ?? '';
             $listItem = [
                 '@type' => 'ListItem',
@@ -77,7 +84,8 @@ final class BreadcrumbViewHelper extends AbstractViewHelper
             ];
             $link = $item['link'] ?? '';
             $isCurrentPage = in_array($item['current'] ?? null, [1, '1', true], true);
-            if (!$isCurrentPage && is_string($link) && $link !== '') {
+            $omitUrl = $index === $lastIndex && $isCurrentPage;
+            if (!$omitUrl && is_string($link) && $link !== '') {
                 $listItem['item'] = $baseUri === null ? $link : (string)UriResolver::resolve($baseUri, new Uri($link));
             }
             $itemListElement[] = $listItem;

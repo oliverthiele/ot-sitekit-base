@@ -55,7 +55,12 @@ export function initColorModesDropdown() {
     const activeIconTarget = document.querySelector('[data-js="colorModeActiveIcon"]')
 
     if (iconContainer && activeIconTarget) {
-      activeIconTarget.innerHTML = iconContainer.innerHTML
+      // Copy the icon without its ids: the icon service gives every SVG a
+      // random id, and a plain copy would put the same id on the page twice.
+      // The copy is aria-hidden and referenced by nothing.
+      const iconCopy = iconContainer.cloneNode(true)
+      iconCopy.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'))
+      activeIconTarget.replaceChildren(...iconCopy.childNodes)
     }
   }
 

@@ -9,6 +9,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-03
+
+### Changed
+
+- Stop sending browser cache headers from the Page set:
+  `config.sendCacheHeaders = 1` with `cache_period = 86400` let browsers
+  show a page up to 24 hours after an editor changed it. TYPO3 sends
+  `Cache-Control: private, no-store` again by default. Behind a proxy or
+  CDN, set `config.sendCacheHeadersForSharedCaches = auto` in the site
+  package (#14)
+
+### Fixed
+
+- Tell screen readers that a PDF link in the Uploads content element opens
+  in a new window: the hidden text of the link now ends with "opens in a new
+  window", taken from the new label `contentElements.uploads.opensInNewWindow`
+- Keep the URL of every breadcrumb entry in the JSON-LD `BreadcrumbList` but
+  the last: since 1.0.1, a shortcut page in the middle of the rootline lost
+  its `item` when it pointed to the current page, as the menu marks it as
+  current too, and Google rejected the list. Only the last entry goes
+  without a URL now, and only when it is the current page (#12)
+- Remove the ids from the icon the color mode dropdown copies into its
+  toggle: the icon service gives every SVG a random id, so the copy put the
+  same id on the page twice once a color mode was chosen (#11)
+- Point `aria-labelledby` of the subpages menu at the header only when the
+  header is rendered. A hidden header now names the `<nav>` by `aria-label`
+  with its text, and a menu without header by the new label
+  `contentElements.menuSubpages.navigationLabel` ("Subpages") (#11)
+- Make the ids of the card variant of the subpages menu unique per content
+  element: two menus on one page that list the same subpage rendered
+  `card-headline-u<uid>` and `card-link-u<uid>` twice. The ids now carry the
+  content element, e.g. `card-headline-c<element>-u<page>`
+
 ## [1.0.1] — 2026-10-09
 
 ### Fixed
@@ -73,6 +106,7 @@ are therefore not covered by version numbers.
   redundant `instanceof Folder` checks in `VideoProcessor` that the declared
   return types already guarantee
 
-[Unreleased]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/oliverthiele/ot-sitekit-base/releases/tag/v1.0.0

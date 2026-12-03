@@ -1,10 +1,5 @@
 page = PAGE
 page {
-  config {
-    sendCacheHeaders = 1
-    cache_period = 86400
-  }
-
   bodyTagCObject = COA
   bodyTagCObject {
     10 = TEXT

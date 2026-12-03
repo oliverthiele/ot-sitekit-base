@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-03
+
 ### Changed
 
 - Stop sending browser cache headers from the Page set:
@@ -104,6 +106,7 @@ are therefore not covered by version numbers.
   redundant `instanceof Folder` checks in `VideoProcessor` that the declared
   return types already guarantee
 
-[Unreleased]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/oliverthiele/ot-sitekit-base/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/oliverthiele/ot-sitekit-base/releases/tag/v1.0.0

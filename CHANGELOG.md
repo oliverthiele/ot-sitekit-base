@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Stop sending browser cache headers from the Page set:
+  `config.sendCacheHeaders = 1` with `cache_period = 86400` let browsers
+  show a page up to 24 hours after an editor changed it. TYPO3 sends
+  `Cache-Control: private, no-store` again by default. Behind a proxy or
+  CDN, set `config.sendCacheHeadersForSharedCaches = auto` in the site
+  package (#14)
+
 ### Fixed
 
 - Tell screen readers that a PDF link in the Uploads content element opens

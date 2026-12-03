@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its `item` when it pointed to the current page, as the menu marks it as
   current too, and Google rejected the list. Only the last entry goes
   without a URL now, and only when it is the current page (#12)
+- Remove the ids from the icon the color mode dropdown copies into its
+  toggle: the icon service gives every SVG a random id, so the copy put the
+  same id on the page twice once a color mode was chosen (#11)
+- Point `aria-labelledby` of the subpages menu at the header only when the
+  header is rendered. A hidden header now names the `<nav>` by `aria-label`
+  with its text, and a menu without header by the new label
+  `contentElements.menuSubpages.navigationLabel` ("Subpages") (#11)
 
 ## [1.0.1] — 2026-10-09
 
